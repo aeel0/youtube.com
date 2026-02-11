@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>67? 💝</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #000;
+      position: relative;
+    }
+    #player, #player iframe {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+      width: auto !important;
+      height: auto !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: -2 !important;
+      pointer-events: none !important;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: -1;
+    }
+    .container {
+      max-width: 620px;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 20px rgba(255,105,180,0.8);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    p {
+      font-size: 1.6rem;
+      margin: 1.5rem 0;
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+    .buttons {
+      margin: 2.5rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    button {
+      font-size: 1.5rem;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+    #yesBtn { 
+      background: #ff4757; 
+      color: white; 
+      transform: scale(1);
+    }
+    #yesBtn:hover { 
+      background: #ff6b81; 
+      transform: scale(1.12); 
+    }
+    #noBtn { 
+      background: #57606f; 
+      color: white; 
+    }
+    #noBtn:hover { 
+      background: #747d8c; 
+    }
+    .center-btn {
+      position: static !important;
+      transform: none !important;
+    }
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2.2rem;
+      animation: float 6s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes float { 
+      0% { transform: translateY(100vh) rotate(0deg); } 
+      100% { transform: translateY(-150px) rotate(720deg); } 
+    }
+    @keyframes glow { 
+      from { text-shadow: 0 0 10px #ff9a9e; } 
+      to { text-shadow: 0 0 30px #ff4757, 0 0 50px #ff6b81; } 
+    }
+    .hidden { display: none !important; }
+    .reveal { animation: fadeIn 1.5s ease; }
+    @keyframes fadeIn { 
+      from { opacity: 0; transform: scale(0.85); } 
+      to { opacity: 1; transform: scale(1); } 
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="container" id="mainContent">
+    <h1>Hey there, cutie! 💕</h1>
+    <p id="question">Will you be my Valentine, Bicky's special someone? 🌹</p>
+    <div class="buttons">
+      <button id="yesBtn">Yes! 💖</button>
+      <button id="noBtn" class="center-btn">No 😢</button>
+    </div>
+  </div>
+  <div class="container hidden" id="yesPage">
+    <h1 class="reveal">SALAMAT!!! 🎉💝</h1>
+    <p class="reveal">Thank you for saying yes. <3</p>
+    <p class="reveal">Come back fast. 💗</p>
+    <p class="reveal">Can't wait for Feb 14th with you!</p>
+  </div>
+
+  <div id="player"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    let hasInteracted = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '100%',
+        width: '100%',
+        videoId: 'SOJpE1KMUbo',
+        playerVars: {
+          'autoplay': 1,
+          'loop': 1,
+          'playlist': 'SOJpE1KMUbo',
+          'controls': 0,
+          'iv_load_policy': 3,
+          'rel': 0,
+          'modestbranding': 1,
+          'playsinline': 1,
+          'mute': 1,
+          'start': 140,
+          'enablejsapi': 1
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onError': (e) => console.log('YT Error:', e.data)
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      event.target.playVideo();
+      setTimeout(() => {
+        if (player?.getPlayerState?.() !== 1) player.playVideo();
+      }, 1000);
+    }
+
+    function handleInteraction() {
+      if (!hasInteracted && player?.unMute) {
+        player.unMute();
+        player.setVolume(40);
+        hasInteracted = true;
+      }
+    }
+
+    document.addEventListener('click', handleInteraction, { once: true });
+
+    // Hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = ['❤️','💖','💕','💗','💓'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 1.5 + 2) + 'rem';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+
+    // Yes / No logic
+    const noPhrases = [
+      "Are you sure? 😭",
+      "Please... think again 🥺",
+      "No is not an option today! 💕",
+      "Try again cutie~ 😉",
+      "You can't resist forever 😏",
+      "One more no and I cry... 😢"
+    ];
+
+    let noCount = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      
+      // Grow Yes button (1 → 1.15 → 1.35 → 1.6 → 1.9 → 2.3 → etc.)
+      const scale = 1 + noCount * 0.25;
+      yesBtn.style.transform = `scale(${scale})`;
+      yesBtn.style.padding = `${16 + noCount * 4}px ${48 + noCount * 12}px`;
+      yesBtn.style.fontSize = `${1.5 + noCount * 0.15}rem`;
+
+      // Reset No button position & style
+      noBtn.style.position = 'static';
+      noBtn.style.transform = 'none';
+      noBtn.classList.add('center-btn');
+
+      // Change question text
+      if (noCount <= noPhrases.length) {
+        question.textContent = noPhrases[noCount - 1] || "Okay... but Yes is calling you~ 💘";
+      } else {
+        question.textContent = "You're really testing my patience cutie... 😤💕";
+      }
+
+      // Tiny heart explosion on No click
+      for (let i = 0; i < 8; i++) {
+        setTimeout(createHeart, i * 80);
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      document.getElementById('mainContent').classList.add('hidden');
+      document.getElementById('yesPage').classList.remove('hidden');
+      
+      // Big heart celebration
+      for (let i = 0; i < 80; i++) {
+        setTimeout(createHeart, i * 50);
+      }
+    });
+  </script>
+</body>
+</html>
